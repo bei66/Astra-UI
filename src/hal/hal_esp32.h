@@ -219,11 +219,19 @@ public:
   }
 
   // 绘制位图图标（XBM 格式）
-  void _drawBMP(float _x, float _y, float _w, float _h,
-                const unsigned char* _bitMap) override {
-    u8g2.drawXBMP((int16_t)round(_x), (int16_t)round(_y),
-                  (int16_t)round(_w), (int16_t)round(_h),
-                  _bitMap);
+  void _drawBMP(float _x, float _y, float _w, float _h, const unsigned char* _bitMap) override {
+    // 计算每行占用的字节数：(宽度 + 7) / 8
+    int16_t bytes_per_line = (int16_t)ceil(_w / 8.0);
+
+    // 将 drawXBMP 换成 drawBitmap
+    // 注意参数略有不同：它需要传入每行的字节步长
+    u8g2.drawBitmap(
+      (int16_t)round(_x),
+      (int16_t)round(_y),
+      bytes_per_line,
+      (int16_t)round(_h),
+      _bitMap
+    );
   }
 
 
